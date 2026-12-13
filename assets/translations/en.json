@@ -1,0 +1,17 @@
+{
+  "app_title": "Notice 101",
+  "notices": {
+    "title": "Notices"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{} min ago",
+    "hours_ago": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "debug": {
+    "menu": "Debug options",
+    "fail_next_load": "Fail next load",
+    "fail_next_save": "Fail next save"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "server_time": "2026-12-09T18:00:00",
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "2026-12-09T09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "2026-12-07T11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "2026-12-08T16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "2026-12-06T17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "2026-12-08T19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The final exam routine is out. Exams start on 5 January. Check your subject dates carefully.",
+      "body_bn": "চূড়ান্ত পরীক্ষার রুটিন প্রকাশিত হয়েছে। পরীক্ষা শুরু ৫ জানুয়ারি। নিজের বিষয়ের তারিখ ভালো করে দেখে নিন।",
+      "published_at": "2026-12-09T16:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A Physics revision class is added for Thursday at 7 PM. Join from the Classes tab.",
+      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৭টায় একটি পদার্থবিজ্ঞান রিভিশন ক্লাস যোগ হয়েছে। ক্লাস ট্যাব থেকে যোগ দিন।",
+      "published_at": "2026-12-08T10:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Please pay the December tuition fee by 15 December to avoid a late fee.",
+      "body_bn": "বিলম্ব ফি এড়াতে ১৫ ডিসেম্বরের মধ্যে ডিসেম্বর মাসের বেতন পরিশোধ করুন।",
+      "published_at": "2026-12-06T09:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Admit cards ready",
+      "title_bn": "প্রবেশপত্র প্রস্তুত",
+      "body_en": "Collect your admit card from the school office before Friday. Bring your student ID.",
+      "body_bn": "শুক্রবারের আগে স্কুল অফিস থেকে প্রবেশপত্র সংগ্রহ করুন। সাথে শিক্ষার্থী পরিচয়পত্র আনুন।",
+      "published_at": "2026-12-09T12:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "general",
+      "title_en": "Sports day",
+      "title_bn": "ক্রীড়া দিবস",
+      "body_en": "Annual sports day is on 20 December. Sign up with your class teacher.",
+      "body_bn": "বার্ষিক ক্রীড়া দিবস ২০ ডিসেম্বর। শ্রেণি শিক্ষকের কাছে নাম দিন।",
+      "published_at": "2026-12-04T08:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "classes",
+      "title_en": "Lab session moved",
+      "title_bn": "ল্যাব সেশন স্থানান্তর",
+      "body_en": "This week's Chemistry lab moves to Room 204.",
+      "body_bn": "এই সপ্তাহের রসায়ন ল্যাব ২০৪ নম্বর কক্ষে হবে।",
+      "published_at": "2026-12-03T14:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Model Test 1 results",
+      "title_bn": "মডেল টেস্ট ১ এর ফলাফল",
+      "body_en": "Model Test 1 results are published. Ask your teacher if you have questions.",
+      "body_bn": "মডেল টেস্ট ১ এর ফলাফল প্রকাশিত হয়েছে। কোনো প্রশ্ন থাকলে শিক্ষকের সাথে কথা বলুন।",
+      "published_at": "2026-11-28T10:00:00",
+      "is_read": true
+    }
+  ]
+}
