@@ -15,13 +15,14 @@ void main() {
   late FailSwitch failSwitch;
 
   /// A fresh interceptor over the same prefs is an app restart.
-  Future<Dio> createApi() async =>
+  Future<Dio> createApi({bool emptyData = false}) async =>
       Dio(BaseOptions(baseUrl: 'https://mock.test'))
         ..interceptors.add(
           NoticeMockInterceptor(
             prefs: await SharedPreferences.getInstance(),
             connectivity: connectivity,
             failSwitch: failSwitch,
+            emptyData: emptyData,
             loadDelay: Duration.zero,
             saveDelay: Duration.zero,
           ),
@@ -54,6 +55,20 @@ void main() {
     expect(res.statusCode, 200);
     expect(res.data!['server_time'], isA<String>());
     expect(res.data!['notices'], hasLength(12));
+  });
+
+  test('empty data returns no notices without checking connectivity', () async {
+    when(
+      () => connectivity.checkConnectivity(),
+    ).thenAnswer((_) async => [ConnectivityResult.none]);
+
+    final api = await createApi(emptyData: true);
+    final res = await api.get<Map<String, dynamic>>('/notices');
+
+    expect(res.statusCode, 200);
+    expect(res.data!['server_time'], isA<String>());
+    expect(res.data!['notices'], isEmpty);
+    verifyNever(() => connectivity.checkConnectivity());
   });
 
   test('?filter=unread returns only unread notices', () async {

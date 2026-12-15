@@ -13,14 +13,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// screens only ever import `domain/`.
 List<Override> appOverrides(SharedPreferences prefs) => [
   sharedPreferencesProvider.overrideWithValue(prefs),
-  // No real backend: development answers every call from the mock API.
-  if (Env.shared.name == AppEnvironment.development)
+  // There is no backend yet: development uses mock notices; production is
+  // intentionally empty until a real API is available.
+  if (Env.shared.name == AppEnvironment.development ||
+      Env.shared.name == AppEnvironment.production)
     dioInterceptorsProvider.overrideWith(
       (ref) => [
         NoticeMockInterceptor(
           prefs: prefs,
           connectivity: ref.watch(connectivityProvider),
           failSwitch: ref.watch(failSwitchProvider),
+          emptyData: Env.shared.name == AppEnvironment.production,
         ),
       ],
     ),
