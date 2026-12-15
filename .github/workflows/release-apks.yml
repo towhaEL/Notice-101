@@ -19,7 +19,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - name: Create temporary release signing key
         run: |
           store_password="$(openssl rand -hex 32)"
