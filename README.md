@@ -12,7 +12,16 @@ dart run build_runner build      # only needed after changing freezed / riverpod
 flutter run --flavor development --target lib/main_development.dart
 ```
 
-`development` is the flavor to use. Every request is answered by the mock API on the device, so nothing reaches the network. `staging` and `production` point at a placeholder URL (`https://api.example.com`) without the mock, because no real backend exists for this task.
+`development` serves sample notices from the on-device mock API. `production` serves an empty notice list locally until a real backend is available; neither flavor sends requests to a server. `staging` points at the placeholder URL (`https://api.example.com`).
+
+Build release APKs with:
+
+```bash
+flutter build apk --release --flavor development --target lib/main_development.dart
+flutter build apk --release --flavor production --target lib/main_production.dart
+```
+
+The APKs are written to `build/app/outputs/flutter-apk/` as `app-development-release.apk` and `app-production-release.apk`. Configure `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PRIVATE_KEY_PASSWORD`, and `ANDROID_KEYSTORE_PASSWORD` to sign with your own release key.
 
 ```bash
 flutter test       # all tests (see Testing below)

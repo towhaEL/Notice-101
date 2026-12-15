@@ -6,7 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:notice_101/core/debug/fail_switch.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Fake notices API backed by `assets/mock/notices.json`.
+/// Fake notices API backed by `assets/mock/notices.json`, or an empty response
+/// when [emptyData] is enabled.
 ///
 /// Answers every request itself and never calls `handler.next`, so no request
 /// reaches the network. Read flags live in memory (the next GET reflects a
@@ -16,6 +17,7 @@ class NoticeMockInterceptor extends Interceptor {
     required SharedPreferences prefs,
     required Connectivity connectivity,
     required FailSwitch failSwitch,
+    this.emptyData = false,
     this.loadDelay = const Duration(seconds: 5),
     this.saveDelay = const Duration(milliseconds: 500),
     Future<String> Function()? loadJson,
@@ -33,6 +35,7 @@ class NoticeMockInterceptor extends Interceptor {
   final Connectivity _connectivity;
   final FailSwitch _failSwitch;
   final Future<String> Function() _loadJson;
+  final bool emptyData;
   final Duration loadDelay;
   final Duration saveDelay;
 
@@ -45,20 +48,22 @@ class NoticeMockInterceptor extends Interceptor {
     RequestInterceptorHandler handler,
   ) async {
     final isGet = options.method == 'GET';
-    // Wait first, so the skeleton shows before an error too.
-    await Future<void>.delayed(isGet ? loadDelay : saveDelay);
+    if (!emptyData) {
+      // Wait first, so the skeleton shows before an error too.
+      await Future<void>.delayed(isGet ? loadDelay : saveDelay);
 
-    final results = await _connectivity.checkConnectivity();
-    if (results.every((r) => r == ConnectivityResult.none)) {
-      return handler.reject(
-        DioException.connectionError(
-          requestOptions: options,
-          reason: 'No internet connection',
-        ),
-      );
-    }
-    if (isGet ? _failSwitch.takeLoad() : _failSwitch.takeSave()) {
-      return handler.reject(_error(options, 500));
+      final results = await _connectivity.checkConnectivity();
+      if (results.every((r) => r == ConnectivityResult.none)) {
+        return handler.reject(
+          DioException.connectionError(
+            requestOptions: options,
+            reason: 'No internet connection',
+          ),
+        );
+      }
+      if (isGet ? _failSwitch.takeLoad() : _failSwitch.takeSave()) {
+        return handler.reject(_error(options, 500));
+      }
     }
 
     await _loadDb();
@@ -97,6 +102,11 @@ class NoticeMockInterceptor extends Interceptor {
 
   Future<void> _loadDb() async {
     if (_notices != null) return;
+    if (emptyData) {
+      _serverTime = DateTime.now().toUtc().toIso8601String();
+      _notices = [];
+      return;
+    }
     final json = jsonDecode(await _loadJson()) as Map<String, dynamic>;
     final readIds = (_prefs.getStringList(readIdsKey) ?? const []).toSet();
     _serverTime = json['server_time'] as String;
