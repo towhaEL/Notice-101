@@ -14,6 +14,7 @@ import 'package:notice_101/features/notices/presentation/components/notice_skele
 import 'package:notice_101/features/notices/presentation/notices_landscape_view.dart';
 import 'package:notice_101/features/notices/presentation/notices_portrait_view.dart';
 import 'package:notice_101/features/notices/presentation/notices_screen.dart';
+import 'package:notice_101/shared/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MockNoticeRepository extends Mock implements NoticeRepository {}
@@ -104,9 +105,58 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('New'), findsOneWidget);
+    expect(find.text('Body of a'), findsNothing, reason: 'collapsed');
     expect(find.text("Couldn't mark as read"), findsOneWidget);
     expect(find.text('RETRY'), findsOneWidget);
     expect(find.textContaining('boom'), findsNothing);
+
+    when(() => repository.markRead('a')).thenAnswer((_) async {});
+    await tester.tap(find.text('RETRY'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Body of a'), findsOneWidget, reason: 'reopened');
+    expect(find.text('New'), findsNothing);
+  });
+
+  testWidgets('the failure snackbar closes once Mark all read saves it', (
+    tester,
+  ) async {
+    when(
+      () => repository.markRead('a'),
+    ).thenAnswer((_) async => throw Exception('boom'));
+    when(() => repository.markAllRead()).thenAnswer((_) async => 1);
+    await pumpScreen(tester);
+
+    await tester.tap(find.text('Title a'));
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't mark as read"), findsOneWidget);
+
+    await tester.tap(find.text('Mark all read'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("Couldn't mark as read"), findsNothing);
+    expect(find.text('New'), findsNothing);
+  });
+
+  testWidgets('an opened notice shows a body skeleton while saving', (
+    tester,
+  ) async {
+    final save = Completer<void>();
+    when(() => repository.markRead('a')).thenAnswer((_) => save.future);
+    await pumpScreen(tester);
+
+    await tester.tap(find.text('Title a'));
+    // The shimmer repeats, so pump frames instead of settling.
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.byType(NoticeBodySkeleton), findsOneWidget);
+    expect(find.text('Body of a'), findsNothing);
+
+    save.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NoticeBodySkeleton), findsNothing);
+    expect(find.text('Body of a'), findsOneWidget);
   });
 
   testWidgets('unread filter shows the caught-up view', (tester) async {
@@ -177,6 +227,18 @@ void main() {
 
     expect(find.text("Couldn't load notices"), findsNothing);
     expect(find.text('Title a'), findsOneWidget);
+  });
+
+  testWidgets('the list clears the bottom safe area', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.padding = const FakeViewPadding(bottom: 34);
+    addTearDown(tester.view.reset);
+    await pumpScreen(tester);
+
+    expect(find.byType(NoticesPortraitView), findsOneWidget);
+    final list = tester.widget<ListView>(find.byType(ListView));
+    expect((list.padding! as EdgeInsets).bottom, AppSpacing.xl + 34);
   });
 
   testWidgets('no notices shows the empty view', (tester) async {

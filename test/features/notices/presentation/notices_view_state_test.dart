@@ -55,6 +55,14 @@ void main() {
     expect(container.read(noticesViewProvider).openedId, isNull);
   });
 
+  test('close collapses only the notice it names', () {
+    view().open('a');
+    view().close('b');
+    expect(container.read(noticesViewProvider).openedId, 'a');
+    view().close('a');
+    expect(container.read(noticesViewProvider).openedId, isNull);
+  });
+
   test('select changes the filter and closes the opened notice', () {
     view().toggle('a');
     view().select(NoticeFilter.unread);

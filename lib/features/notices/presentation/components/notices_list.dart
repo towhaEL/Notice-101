@@ -61,11 +61,14 @@ class NoticesList extends ConsumerWidget {
       onRefresh: ref.read(noticesControllerProvider.notifier).refresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
+        // Explicit padding drops ListView's automatic safe area, so add the
+        // bottom inset back: the list scrolls behind the gesture bar but the
+        // last card can rise above it.
+        padding: EdgeInsets.fromLTRB(
           AppSpacing.lg,
           AppSpacing.sm,
           AppSpacing.lg,
-          AppSpacing.xl,
+          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
           if (data.notices.isEmpty)
@@ -103,6 +106,7 @@ class NoticesList extends ConsumerWidget {
                   notice: notice,
                   serverTime: data.serverTime,
                   expanded: notice.id == view.openedId,
+                  saving: data.savingIds.contains(notice.id),
                   onTap: () => _onTap(context, ref, notice),
                 ),
               ),

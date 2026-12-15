@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/helper/relative_time.dart';
 import 'package:notice_101/features/notices/domain/entity/notice.dart';
 import 'package:notice_101/features/notices/domain/enum/notice_category.dart';
+import 'package:notice_101/features/notices/presentation/components/notice_skeleton.dart';
 import 'package:notice_101/shared/theme/app_theme.dart';
 
 class NoticeCard extends StatelessWidget {
@@ -11,6 +12,7 @@ class NoticeCard extends StatelessWidget {
     required this.serverTime,
     required this.expanded,
     required this.onTap,
+    this.saving = false,
     super.key,
   });
 
@@ -18,6 +20,9 @@ class NoticeCard extends StatelessWidget {
   final DateTime serverTime;
   final bool expanded;
   final VoidCallback onTap;
+
+  /// The read save is in flight: an opened card shows a body skeleton.
+  final bool saving;
 
   static IconData iconFor(NoticeCategory category) => switch (category) {
     NoticeCategory.exams => Icons.campaign_outlined,
@@ -116,10 +121,12 @@ class NoticeCard extends StatelessWidget {
                     child: expanded
                         ? Padding(
                             padding: const EdgeInsets.only(top: AppSpacing.md),
-                            child: Text(
-                              notice.body(lang),
-                              style: text.bodyMedium,
-                            ),
+                            child: saving
+                                ? const NoticeBodySkeleton()
+                                : Text(
+                                    notice.body(lang),
+                                    style: text.bodyMedium,
+                                  ),
                           )
                         : const SizedBox(width: double.infinity),
                   ),

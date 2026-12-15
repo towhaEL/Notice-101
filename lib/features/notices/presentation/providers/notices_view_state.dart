@@ -18,4 +18,11 @@ class NoticesView extends _$NoticesView {
     filter: state.filter,
     openedId: state.openedId == id ? null : id,
   );
+
+  void open(String id) => state = (filter: state.filter, openedId: id);
+
+  /// Collapses [id] only if it is the opened notice.
+  void close(String id) {
+    if (state.openedId == id) state = (filter: state.filter, openedId: null);
+  }
 }
