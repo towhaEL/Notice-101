@@ -356,7 +356,7 @@ Same as Phase 1, plus manual checks on one phone (development flavor):
 |---|---|
 | `README.md` | Rewrite for this build: how to run, how to trigger each state, key decisions (Part A), what was cut (D16), what comes next, testing, AI usage summary |
 | `CLAUDE.md` | Update the architecture section: the D4 interceptor, D5 (no factory), the new providers |
-| `AI_PROMPTS.md` | Every prompt actually used, word for word and in order, with its outcome and what was checked |
+| `README.md` → *Prompt log* | Every prompt actually used, word for word and in order, with its outcome and what was checked |
 | `docs/screenshots/` | Notices, Notice opened, Save failed, Loading, Empty, Error, All caught up, all on one phone |
 | `docs/recording.mp4` | A 30 s recording: load, then open, then the badge drops, then rollback, then mark all read |
 | Final gate | `flutter analyze` clean, `dart format --set-exit-if-changed lib test` passes, `flutter test` green, at least 3 meaningful commits |
